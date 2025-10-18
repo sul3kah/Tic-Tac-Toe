@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<script src="tictactoe.js"></script>
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tic Tac Toe — Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --accent: #ff6b6b;
+            /* heading color */
+            --tile: #e8bff7;
+            /* lavender tiles */
+            --line: #111111;
+            /* grid lines */
+            --page-pad: 48px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: var(--bg);
+            font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+            color: #222
+        }
+
+        .page {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: calc(var(--page-pad) * 0.5) var(--page-pad);
+        }
+
+        header {
+            margin-top: 18px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            letter-spacing: 6px;
+            font-weight: 800;
+            color: var(--accent);
+            font-size: clamp(36px, 6vw, 86px);
+            line-height: 0.9;
+        }
+
+        /* center area */
+        .board-wrap {
+            width: 100%;
+            max-width: 520px;
+            /* keeps board similar scale to screenshot */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 32px 0 80px 0;
+            position: relative;
+        }
+
+        /* 3x3 tile grid */
+        .grid {
+            width: 320px;
+            height: 320px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            gap: 22px;
+            /* spacing between tiles so rounded tiles are separate */
+            position: relative;
+        }
+
+        .cell {
+            background: var(--tile);
+            border-radius: 14px;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05) inset;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* grid lines (thin black) drawn on top of cells, centered between tiles) */
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            /* fill grid area */
+            pointer-events: none;
+            /* allow clicks through */
+        }
+
+        .grid-lines .h,
+        .grid-lines .v {
+            position: absolute;
+            background: var(--line);
+        }
+
+        /* two horizontal lines at 1/3 and 2/3 height */
+        .grid-lines .h {
+            height: 4px;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+        }
+
+        .grid-lines .h.h1 {
+            top: 33.5%
+        }
+
+        .grid-lines .h.h2 {
+            top: 66.5%
+        }
+
+        /* two vertical lines at 1/3 and 2/3 width */
+        .grid-lines .v {
+            width: 4px;
+            top: 0;
+            bottom: 0;
+            transform: translateX(-50%);
+        }
+
+        .grid-lines .v.v1 {
+            left: 33.5%
+        }
+
+        .grid-lines .v.v2 {
+            left: 66.5%
+        }
+
+        /* Responsive tweaks */
+        @media (max-width:420px) {
+            .grid {
+                width: 260px;
+                height: 260px;
+                gap: 16px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page">
+        <header>
+            <h1>TIC TAC TOE</h1>
+        </header>
+        <!-- game status -->
+        <div id="status" style="margin-bottom:12px; font-weight:600;">Player X's turn</div>
+
+        <main class="board-wrap">
+            <!-- board element the script expects -->
+            <div id="board">
+                <div class="grid">
+                    <!-- nine interactive tiles (have data-index for the script) -->
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+
+                    <!-- overlay grid lines -->
+                    <div class="grid-lines">
+                        <div class="h h1"></div>
+                        <div class="h h2"></div>
+                        <div class="v v1"></div>
+                        <div class="v v2"></div>
+                    </div>
+                </div>
+            </div>
